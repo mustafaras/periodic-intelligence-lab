@@ -1,0 +1,20 @@
+{
+  "name": "Periodic Intelligence Lab — Interactive Atlas of Matter",
+  "short_name": "Periodic Lab",
+  "description": "An interactive scientific atlas of all 118 elements: real-time 3D atoms and quantum orbitals, computed periodic trends, molecular models and isotopes.",
+  "id": "/",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#05080f",
+  "theme_color": "#05080f",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["education", "science", "reference", "utilities"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,391 @@
+/* =====================================================================
+   upgrades.css — Faz Final styles
+   • story-card  : 3-act element micro-story (Overview tab)
+   • origin-scene: animated cosmic-origin canvas (Cosmos tab)
+   • ab3         : triple abundance bars (universe / crust / body)
+   • hf-story    : "did you know" on home Element of the Day
+   ===================================================================== */
+
+/* ---------- ElementStory ---------- */
+.story-card {
+  margin: 14px 0 18px;
+  padding: 16px 16px 8px;
+  background: linear-gradient(180deg, rgba(84, 174, 255, 0.05), rgba(84, 174, 255, 0.012) 60%, transparent);
+  border: 1px solid rgba(120, 160, 220, 0.16);
+  border-radius: 12px;
+}
+.story-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.story-k {
+  font-family: var(--mono, "IBM Plex Mono", monospace);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--accent, #54aeff);
+}
+.story-say {
+  font-family: var(--mono, "IBM Plex Mono", monospace);
+  font-size: 11px;
+  color: var(--text-dim, #93a1ba);
+}
+.story-ety {
+  font-size: 11px;
+  font-style: italic;
+  color: var(--text-faint, #7d8590);
+}
+.story-act {
+  display: flex;
+  gap: 12px;
+  animation: storyIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation-delay: calc(var(--i) * 110ms);
+}
+@media (prefers-reduced-motion: reduce) { .story-act { animation: none; } }
+@keyframes storyIn {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: none; }
+}
+.sa-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4px;
+  flex: 0 0 10px;
+}
+.sa-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent, #54aeff);
+  box-shadow: 0 0 8px rgba(84, 174, 255, 0.55);
+  flex: 0 0 auto;
+}
+.sa-line {
+  width: 1px;
+  flex: 1;
+  margin-top: 4px;
+  background: linear-gradient(180deg, rgba(84, 174, 255, 0.4), rgba(84, 174, 255, 0.08));
+}
+.sa-body { padding-bottom: 13px; min-width: 0; }
+.sa-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono, "IBM Plex Mono", monospace);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint, #7d8590);
+  margin-bottom: 4px;
+}
+.sa-text {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.62;
+  color: var(--text-dim, #b6c2d6);
+  text-wrap: pretty;
+}
+.sa-text.hl { color: var(--text, #e8eef8); }
+
+/* ---------- OriginScene canvas ---------- */
+.origin-scene {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(120, 160, 220, 0.16);
+  background: #04060c;
+}
+.origin-story { margin-top: 12px; }
+.origin-story .os-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--text, #e8eef8);
+  margin-bottom: 5px;
+}
+.origin-story .os-title .sw {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex: 0 0 auto;
+}
+.origin-story p {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.62;
+  color: var(--text-dim, #b6c2d6);
+  text-wrap: pretty;
+}
+
+/* ---------- AbundanceTriple ---------- */
+.ab3 { display: grid; gap: 9px; }
+.ab3-row {
+  display: grid;
+  grid-template-columns: 92px 1fr 86px;
+  align-items: center;
+  gap: 10px;
+}
+.ab3-k {
+  font-size: 11px;
+  color: var(--text-faint, #7d8590);
+}
+.ab3-track {
+  height: 14px;
+  border-radius: 7px;
+  background: rgba(120, 160, 220, 0.08);
+  border: 1px solid rgba(120, 160, 220, 0.1);
+  overflow: hidden;
+  position: relative;
+}
+.ab3-fill {
+  height: 100%;
+  width: var(--w);
+  border-radius: 7px;
+  animation: ab3Grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation-delay: calc(var(--i) * 130ms);
+  transform-origin: left center;
+}
+@keyframes ab3Grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) { .ab3-fill { animation: none; } }
+.ab3-none {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--text-faint, #7d8590);
+}
+.ab3-v {
+  font-family: var(--mono, "IBM Plex Mono", monospace);
+  font-size: 11px;
+  color: var(--text-dim, #b6c2d6);
+  text-align: right;
+  white-space: nowrap;
+}
+.ab3-v i { font-style: normal; color: var(--text-faint, #7d8590); font-size: 9.5px; }
+.ab3-note {
+  font-size: 10.5px;
+  color: var(--text-faint, #7d8590);
+  margin-top: 2px;
+}
+.cosmos-line {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border: 1px solid rgba(120, 160, 220, 0.2);
+  border-radius: 10px;
+  font-size: 12.8px;
+  line-height: 1.6;
+  color: var(--text-dim, #b6c2d6);
+  background: rgba(84, 174, 255, 0.04);
+  text-wrap: pretty;
+}
+.cosmos-line b { color: var(--text, #e8eef8); }
+
+/* ---------- Home: did-you-know ---------- */
+.hf-story-k {
+  font-family: var(--mono, "IBM Plex Mono", monospace);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--accent, #54aeff);
+}
+
+@media (max-width: 640px) {
+  .ab3-row { grid-template-columns: 76px 1fr 74px; gap: 7px; }
+  .story-card { padding: 13px 12px 6px; }
+}
+
+/* =====================================================================
+   Faz Final · 01 — Matter Stage
+   ===================================================================== */
+
+/* ---- FLIP ghost: tile → detail hero ---- */
+.fx-ghost {
+  position: fixed;
+  z-index: 4000;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  border: 1.5px solid;
+  border-radius: 6px;
+  background: rgba(8, 12, 22, 0.85);
+  backdrop-filter: blur(2px);
+  transform-origin: top left;
+  transition: transform 0.55s cubic-bezier(0.3, 0.8, 0.25, 1), opacity 0.5s ease 0.1s;
+  opacity: 1;
+  will-change: transform, opacity;
+}
+
+/* ---- live phase FX on tiles (phase layer + temperature slider) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .tile.ph-liquid {
+    animation: tileMelt 2.6s ease-in-out infinite;
+  }
+  .tile.ph-liquid .t-sym {
+    animation: symSway 2.6s ease-in-out infinite;
+    display: inline-block;
+  }
+  @keyframes tileMelt {
+    0%, 100% { border-radius: 4px 4px 7px 9px; transform: translateY(0); }
+    35% { border-radius: 4px 4px 11px 6px; transform: translateY(0.5px) scaleY(0.99); }
+    70% { border-radius: 4px 4px 6px 12px; transform: translateY(0.8px) scaleY(0.985); }
+  }
+  @keyframes symSway {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    50% { transform: translateX(0.7px) rotate(-1.6deg); }
+  }
+  .tile.ph-gas {
+    animation: tileFloat 3.4s ease-in-out infinite;
+  }
+  .tile.ph-gas::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(2px 2px at 22% 80%, rgba(255, 255, 255, 0.5), transparent 60%),
+      radial-gradient(1.6px 1.6px at 58% 70%, rgba(255, 255, 255, 0.4), transparent 60%),
+      radial-gradient(1.8px 1.8px at 80% 85%, rgba(255, 255, 255, 0.45), transparent 60%);
+    background-repeat: no-repeat;
+    animation: gasRise 2.8s linear infinite;
+    opacity: 0.8;
+  }
+  @keyframes tileFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-1.6px); }
+  }
+  @keyframes gasRise {
+    0% { background-position: 0 110%, 0 130%, 0 120%; opacity: 0; }
+    25% { opacity: 0.85; }
+    100% { background-position: 0 -30%, 0 -45%, 0 -38%; opacity: 0; }
+  }
+}
+.tile.ph-liquid, .tile.ph-gas { position: relative; overflow: hidden; }
+
+/* ---- Cinematic toggle button (Atom 3D) ---- */
+.cine-btn { letter-spacing: 0.04em; }
+
+/* =====================================================================
+   Faz Final · 03 — Reaction Cinema
+   ===================================================================== */
+.cinema {
+  margin-top: 34px;
+  border: 1px solid rgba(120, 160, 220, 0.16);
+  border-radius: 14px;
+  background: rgba(10, 14, 22, 0.65);
+  padding: 20px 20px 16px;
+}
+.cin-head h3 {
+  margin: 6px 0 4px;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  color: var(--text, #e8eef8);
+}
+.cin-sub {
+  margin: 0 0 8px;
+  font-size: 12.8px;
+  color: var(--text-dim, #93a1ba);
+  text-wrap: pretty;
+}
+.cin-eq {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: var(--mono, "IBM Plex Mono", monospace);
+  font-size: 13px;
+  color: var(--text, #dde6f2);
+  margin-bottom: 12px;
+}
+.cin-dh {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.cin-dh.exo { background: rgba(255, 130, 80, 0.14); color: #ffab84; }
+.cin-dh.endo { background: rgba(100, 150, 255, 0.14); color: #8fb6ff; }
+.cin-chips {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.cin-chip {
+  font-family: var(--mono, "IBM Plex Mono", monospace);
+  font-size: 10.5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(120, 160, 220, 0.22);
+  background: transparent;
+  color: var(--text-dim, #93a1ba);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.cin-chip:hover { border-color: rgba(84, 174, 255, 0.5); color: var(--text, #e8eef8); }
+.cin-chip.on {
+  border-color: var(--accent, #54aeff);
+  color: var(--accent, #54aeff);
+  background: rgba(84, 174, 255, 0.09);
+}
+.cin-canvas {
+  display: block;
+  width: 100%;
+  height: 404px;
+  border-radius: 10px;
+  border: 1px solid rgba(120, 160, 220, 0.14);
+  background: #04060c;
+}
+.cin-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.cin-btn {
+  flex: 0 0 38px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(120, 160, 220, 0.25);
+  background: rgba(84, 174, 255, 0.08);
+  color: var(--text, #e8eef8);
+  font-size: 12px;
+  cursor: pointer;
+}
+.cin-btn:hover { border-color: var(--accent, #54aeff); }
+.cin-scrub { flex: 1; }
+.cin-speeds { display: flex; gap: 4px; }
+.cin-spd {
+  font-family: var(--mono, "IBM Plex Mono", monospace);
+  font-size: 10.5px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-faint, #7d8590);
+  cursor: pointer;
+}
+.cin-spd:hover { color: var(--text, #e8eef8); }
+.cin-spd.on {
+  border-color: rgba(84, 174, 255, 0.45);
+  color: var(--accent, #54aeff);
+  background: rgba(84, 174, 255, 0.08);
+}
+@media (max-width: 640px) {
+  .cinema { padding: 14px 12px 12px; }
+  .cin-canvas { height: 340px; }
+}
