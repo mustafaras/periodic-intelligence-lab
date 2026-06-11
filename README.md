@@ -25,6 +25,8 @@
   ·
   <a href="#1-design-thesis">Design Thesis</a>
   ·
+  <a href="#architecture-preview">Architecture Preview</a>
+  ·
   <a href="#2-screen-atlas">Screen Atlas</a>
   ·
   <a href="#4-all-views">All Views</a>
@@ -33,7 +35,7 @@
   ·
   <a href="#6-scientific-formulations">Scientific Formulations</a>
   ·
-  <a href="#7-mermaid-architecture-and-information-flow">Mermaid Diagrams</a>
+  <a href="#7-mermaid-architecture-and-information-flow">Extended Mermaid Set</a>
   ·
   <a href="#8-data-inventory">Data Inventory</a>
   ·
@@ -154,6 +156,123 @@ is a reference-aware,
 visually strong,
 scientifically honest,
 and pedagogically dense scientific interface.
+
+## Architecture Preview
+
+GitHub renders Mermaid diagrams directly in Markdown fenced with the `mermaid` language identifier, so the README front-loads the system logic before the screenshot atlas.
+
+The three diagrams below are the highest-signal architectural views.
+
+The larger diagram set remains in [Section 7](#7-mermaid-architecture-and-information-flow).
+
+### System Flow from Sources to Experience
+
+```mermaid
+flowchart LR
+  classDef data fill:#0f2435,stroke:#61dafb,color:#eaf7ff,stroke-width:1px;
+  classDef physics fill:#1d2d1f,stroke:#8be28b,color:#f3fff3,stroke-width:1px;
+  classDef ui fill:#352615,stroke:#f6c453,color:#fff8ea,stroke-width:1px;
+  classDef app fill:#2b1838,stroke:#d5a6ff,color:#faf1ff,stroke-width:1px;
+
+  subgraph Sources["Primary Data Sources"]
+    IUPAC["IUPAC atomic weights"]:::data
+    NIST["NIST spectra / constants"]:::data
+    STORIES["historical & narrative datasets"]:::data
+    COSMOS["cosmic origin dataset"]:::data
+  end
+
+  subgraph LocalData["Local Data Layer"]
+    EL["elements.js / elements_full.js"]:::data
+    DT["details.js / stories.js"]:::data
+    SP["spectra.js"]:::data
+    CP["compounds.js / compounds_full.js"]:::data
+  end
+
+  subgraph Physics["Interpretation Layer"]
+    ZEFF["Z_eff intuition"]:::physics
+    ORB["orbital / shell logic"]:::physics
+    SPEC["spectral explanation"]:::physics
+    BOND["bond & reaction heuristics"]:::physics
+  end
+
+  subgraph UI["Experience Surfaces"]
+    TABLE["Table"]:::ui
+    ATOM["Atom / Orbitals"]:::ui
+    DETAIL["Detail Tabs"]:::ui
+    REACT["Reaction Lab"]:::ui
+    WORLD["Real-world"]:::ui
+    TIME["Timeline / Quiz"]:::ui
+  end
+
+  APP["Periodic Intelligence Lab"]:::app
+
+  IUPAC --> EL
+  NIST --> SP
+  STORIES --> DT
+  COSMOS --> DT
+  EL --> ZEFF
+  EL --> ORB
+  SP --> SPEC
+  CP --> BOND
+  DT --> DETAIL
+  ZEFF --> TABLE
+  ORB --> ATOM
+  SPEC --> DETAIL
+  BOND --> REACT
+  DT --> WORLD
+  DT --> TIME
+  TABLE --> APP
+  ATOM --> APP
+  DETAIL --> APP
+  REACT --> APP
+  WORLD --> APP
+  TIME --> APP
+```
+
+### Deterministic URL-State Reproduction
+
+```mermaid
+sequenceDiagram
+  actor U as User / Shared Link
+  participant URL as Query Params
+  participant APP as React Shell
+  participant DATA as CHEM Data
+  participant VIEW as Surface Components
+  participant DETAIL as Detail Panel
+
+  U->>URL: open ?view=atom&el=O&mode=orbital&tab=Quantum&cine=1
+  URL->>APP: readURLState()
+  APP->>DATA: resolve selected element and datasets
+  DATA-->>APP: oxygen profile, spectra, stories, trends
+  APP->>VIEW: mount Atom3DGL in orbital mode
+  APP->>DETAIL: select Quantum tab
+  VIEW-->>U: orbital cloud + cinematic render
+  DETAIL-->>U: quantum descriptors and context
+  U->>APP: change tab / state
+  APP->>URL: history.replaceState(updated query)
+```
+
+### View Transition State Machine
+
+```mermaid
+stateDiagram-v2
+  [*] --> Home
+  Home --> Table: choose atlas entry
+  Home --> Timeline: discovery route
+  Home --> RealWorld: application route
+  Table --> Detail: select element
+  Detail --> Table: close / reselect
+  Table --> Atom: switch to atomic view
+  Atom --> Orbitals: enable orbital mode
+  Orbitals --> Atom: return shells
+  Table --> Compound: open compound route
+  Table --> ReactionLab: build interaction pair
+  Table --> Compare: compare route
+  Table --> Quiz: learning route
+  ReactionLab --> Table: new element pick
+  RealWorld --> Table: inspect relevant element
+  Timeline --> Table: jump to discovered element
+```
 
 ## 2. Screen Atlas
 
@@ -673,248 +792,234 @@ and scientific-history context.
 The application does not claim to perform advanced many-body quantum calculations,
 but its explanations are still grounded in real scientific formulations.
 
-The equations below form the conceptual skeleton of the interface.
+GitHub supports LaTeX-formatted math in Markdown through its MathJax renderer,
+so the equations below are written as display math rather than monospace code blocks.
 
 ### 6.1. General Orbital Separation
 
-```text
-ψ_nlm(r, θ, φ) = R_nl(r) Y_l^m(θ, φ)
-```
+$$
+\psi_{nlm}(r,\theta,\phi)=R_{nl}(r)Y_l^m(\theta,\phi)
+$$
 
-`Meaning:` the atomic wavefunction separates into a radial part and an angular part.
+**Meaning.** The atomic wavefunction separates into a radial part and an angular part.
 
-`Why it appears here:` the orbital cloud view does not solve the full system numerically,
-but it draws its geometric intuition from this structure.
+**Why it appears here.** The orbital cloud view does not solve the full system numerically, but it does borrow its geometric intuition from this decomposition.
 
-`Pedagogical note:` real many-electron atoms are more complex; the application uses hydrogen-like and explanatory approximations for learning purposes.
+**Pedagogical note.** Real many-electron atoms are more complex. The application uses hydrogen-like and explanatory approximations for learning purposes.
 
-`Reference direction:` standard atomic physics treatment of orbital structure and spherical harmonics.
+**Reference direction.** Standard atomic-physics treatments of orbital structure and spherical harmonics.
 
 ### 6.2. Probability Density
 
-```text
-P(r, θ, φ) = |ψ_nlm(r, θ, φ)|²
-```
+$$
+P(r,\theta,\phi)=\left|\psi_{nlm}(r,\theta,\phi)\right|^2
+$$
 
-`Meaning:` the probability of finding an electron in a region is related to the squared magnitude of the wavefunction.
+**Meaning.** The probability of finding an electron in a region is related to the squared magnitude of the wavefunction.
 
-`Why it appears here:` the `Orbitals` experience is explicitly built around this concept; bright regions indicate larger probability density.
+**Why it appears here.** The `Orbitals` experience is built directly around this concept: brighter regions indicate larger probability density.
 
-`Pedagogical note:` the view is an explanatory abstraction using density clouds and shape cues.
+**Pedagogical note.** The rendered view is an explanatory abstraction using density clouds and shape cues rather than a full ab initio solver.
 
-`Reference direction:` standard quantum-mechanical interpretation of atomic orbitals.
+**Reference direction.** Standard quantum-mechanical interpretation of atomic orbitals.
 
 ### 6.3. Effective Nuclear Charge
 
-```text
-Z_eff ≈ Z - S
-```
+$$
+Z_{\mathrm{eff}} \approx Z - S
+$$
 
-`Meaning:` the net attraction felt by an electron can be interpreted approximately as total nuclear charge minus shielding.
+**Meaning.** The net attraction felt by an electron can be interpreted approximately as total nuclear charge minus shielding.
 
-`Why it appears here:` this is central to explaining atomic radius,
-ionization energy,
-and electronegativity trends.
+**Why it appears here.** This is central to explaining atomic radius, ionization energy, and electronegativity trends.
 
-`Pedagogical note:` the app uses Slater-style shielding intuition as an explanatory frame rather than a full many-body result.
+**Pedagogical note.** The app uses Slater-style shielding intuition as an explanatory frame rather than a full many-body result.
 
-`Primary reference:` [Slater, 1930, Physical Review](https://link.aps.org/doi/10.1103/PhysRev.36.57)
+**Primary reference.** [Slater, 1930, Physical Review](https://link.aps.org/doi/10.1103/PhysRev.36.57)
 
 ### 6.4. Bohr-Style Radius Scale
 
-```text
-r_n ≈ (n² / Z_eff) a_0
-```
+$$
+r_n \approx \left(\frac{n^2}{Z_{\mathrm{eff}}}\right)a_0
+$$
 
-`Meaning:` larger principal quantum number expands spatial scale,
-while larger effective nuclear charge contracts the orbital.
+**Meaning.** Larger principal quantum number expands spatial scale, while larger effective nuclear charge contracts the orbital.
 
-`Why it appears here:` it helps connect the atomic radius layer to the atom/orbital views.
+**Why it appears here.** It helps connect the atomic radius layer to the atom and orbital views.
 
-`Pedagogical note:` for many-electron atoms this is not a strict predictive formula in the application; it is used as a direction-and-scale intuition.
+**Pedagogical note.** For many-electron atoms this is not a strict predictive formula in the application; it is used as a direction-and-scale intuition.
 
-`Primary reference:` [NIST CODATA 2018](https://www.nist.gov/publications/codata-recommended-values-fundamental-physical-constants-2018)
+**Primary reference.** [NIST CODATA 2018](https://www.nist.gov/publications/codata-recommended-values-fundamental-physical-constants-2018)
 
 ### 6.5. Hydrogen-Like Energy Level
 
-```text
-E_n ≈ -13.606 eV × (Z_eff² / n²)
-```
+$$
+E_n \approx -13.606\,\mathrm{eV}\left(\frac{Z_{\mathrm{eff}}^2}{n^2}\right)
+$$
 
-`Meaning:` bound-state energies rise with larger `n`,
-while stronger effective nuclear charge deepens binding.
+**Meaning.** Bound-state energies rise with larger $n$, while stronger effective nuclear charge deepens binding.
 
-`Why it appears here:` it supports conceptual framing for spectra,
-orbital stability,
-and ionization energy.
+**Why it appears here.** It supports conceptual framing for spectra, orbital stability, and ionization energy.
 
-`Pedagogical note:` many-electron atoms are more complicated than this relation,
-but it remains a powerful structural guide.
+**Pedagogical note.** Many-electron atoms are more complicated than this relation, but it remains a powerful structural guide.
 
-`Primary reference:` [CODATA 2018 review](https://link.aps.org/doi/10.1103/RevModPhys.93.025010)
+**Primary reference.** [CODATA 2018 review](https://link.aps.org/doi/10.1103/RevModPhys.93.025010)
 
 ### 6.6. Rydberg Relation
 
-```text
-1 / λ = R∞ (1 / n₁² - 1 / n₂²)
-```
+$$
+\frac{1}{\lambda}=R_\infty\left(\frac{1}{n_1^2}-\frac{1}{n_2^2}\right)
+$$
 
-`Meaning:` spectral lines arise from transitions between discrete levels and form regular wavelength series.
+**Meaning.** Spectral lines arise from transitions between discrete levels and form regular wavelength series.
 
-`Why it appears here:` the `Spectrum` tab is the observational face of this logic.
+**Why it appears here.** The `Spectrum` tab is the observational face of this logic.
 
-`Pedagogical note:` the application uses spectral data as an explanatory layer; the equation clarifies why transitions become lines.
+**Pedagogical note.** The application uses spectral data as an explanatory layer; the equation clarifies why transitions become lines.
 
-`Primary reference:` [NIST Atomic Spectra Database](https://www.nist.gov/pml/atomic-spectra-database)
+**Primary reference.** [NIST Atomic Spectra Database](https://www.nist.gov/pml/atomic-spectra-database)
 
 ### 6.7. Photon Energy
 
-```text
-E = hν = hc / λ
-```
+$$
+E=h\nu=\frac{hc}{\lambda}
+$$
 
-`Meaning:` shorter wavelengths correspond to higher photon energies.
+**Meaning.** Shorter wavelengths correspond to higher photon energies.
 
-`Why it appears here:` it explains why visible spectral lines represent different energetic gaps.
+**Why it appears here.** It explains why visible spectral lines represent different energetic gaps.
 
-`Pedagogical note:` visible color is not just a visual flourish in the interface; it is tied to energy scale.
+**Pedagogical note.** Visible color is not just a visual flourish in the interface; it is tied to energy scale.
 
-`Primary reference:` [NIST ASD Lines Form](https://physics.nist.gov/PhysRefData/ASD/lines_form.html)
+**Primary reference.** [NIST ASD Lines Form](https://physics.nist.gov/PhysRefData/ASD/lines_form.html)
 
 ### 6.8. Node Counts
 
-```text
-radial nodes = n - l - 1
-angular nodes = l
-total nodes = n - 1
-```
+$$
+\begin{aligned}
+\text{radial nodes} &= n-l-1 \\
+\text{angular nodes} &= l \\
+\text{total nodes} &= n-1
+\end{aligned}
+$$
 
-`Meaning:` the shape and empty regions of an orbital are determined by quantum numbers.
+**Meaning.** The shape and empty regions of an orbital are determined by quantum numbers.
 
-`Why it appears here:` lobes,
-rings,
-and voids in the orbital interpretation become easier to explain through node structure.
+**Why it appears here.** Lobes, rings, and voids in the orbital interpretation become easier to explain through node structure.
 
-`Pedagogical note:` this helps answer the question,
-"Why does this shape look like this?"
+**Pedagogical note.** This is the shortest route to answering the question, "Why does this orbital look like this?"
 
-`Primary reference:` standard atomic-physics treatment of hydrogenic orbitals.
+**Primary reference.** Standard atomic-physics treatment of hydrogenic orbitals.
 
 ### 6.9. Isotope Notation
 
-```text
-^A_Z X
-N = A - Z
-```
+$$
+\begin{aligned}
+{}^{A}_{Z}X \\
+N &= A-Z
+\end{aligned}
+$$
 
-`Meaning:` proton number defines elemental identity,
-while isotopes differ by mass number and neutron count.
+**Meaning.** Proton number defines elemental identity, while isotopes differ by mass number and neutron count.
 
-`Why it appears here:` it provides the nuclear logic behind the `Isotopes` tab.
+**Why it appears here.** It provides the nuclear logic behind the `Isotopes` tab.
 
-`Pedagogical note:` it clearly separates chemical identity from nuclear variation.
+**Pedagogical note.** It clearly separates chemical identity from nuclear variation.
 
-`Primary reference:` standard IUPAC and nuclear notation conventions.
+**Primary reference.** Standard IUPAC and nuclear notation conventions.
 
 ### 6.10. Pauling-Style Ionic Character Approximation
 
-```text
-% ionic ≈ 100 × (1 - exp(-0.25 (Δχ)²))
-```
+$$
+\%\,\mathrm{ionic} \approx 100\left(1-\exp\left(-0.25(\Delta\chi)^2\right)\right)
+$$
 
-`Meaning:` larger electronegativity difference tends to increase ionic character.
+**Meaning.** Larger electronegativity difference tends to increase ionic character.
 
-`Why it appears here:` it supports `Reaction Lab` and compound explanations when distinguishing ionic and covalent tendencies.
+**Why it appears here.** It supports `Reaction Lab` and compound explanations when distinguishing ionic and covalent tendencies.
 
-`Pedagogical note:` this is best read as a directional heuristic rather than an absolute truth about every bond.
+**Pedagogical note.** This is best read as a directional heuristic rather than an absolute truth about every bond.
 
-`Primary reference direction:` Pauling-scale bonding interpretation literature.
+**Reference direction.** Pauling-scale bonding interpretation literature.
 
 ### 6.11. Moseley's Law
 
-```text
-√ν = a (Z - b)
-```
+$$
+\sqrt{\nu}=a(Z-b)
+$$
 
-`Meaning:` characteristic X-ray frequencies scale systematically with atomic number; this dramatically supports the nuclear basis of periodic order.
+**Meaning.** Characteristic X-ray frequencies scale systematically with atomic number; this strongly supports the nuclear basis of periodic order.
 
-`Why it appears here:` it provides one of the strongest historical-physical arguments for organizing the table by atomic number rather than atomic mass.
+**Why it appears here.** It is one of the clearest historical-physical arguments for organizing the table by atomic number rather than atomic mass.
 
-`Pedagogical note:` this is central to the `Timeline` and history framing.
+**Pedagogical note.** This equation is central to the `Timeline` and history framing.
 
-`Primary reference:` [Moseley, 1913, Philosophical Magazine](https://www.tandfonline.com/doi/abs/10.1080/14786441308635052)
+**Primary reference.** [Moseley, 1913, Philosophical Magazine](https://www.tandfonline.com/doi/abs/10.1080/14786441308635052)
 
 ### 6.12. Radial Probability Distribution
 
-```text
-P(r) = 4π r² |R_nl(r)|²
-```
+$$
+P(r)=4\pi r^2\left|R_{nl}(r)\right|^2
+$$
 
-`Meaning:` the likelihood of finding an electron at radius `r` depends not only on the wavefunction value,
-but also on the geometry of spherical volume.
+**Meaning.** The likelihood of finding an electron at radius $r$ depends not only on the wavefunction value, but also on the geometry of spherical volume.
 
-`Why it appears here:` it helps explain why orbital density is not simply maximized at the nucleus and why preferred radii appear.
+**Why it appears here.** It helps explain why orbital density is not simply maximized at the nucleus and why preferred radii appear.
 
-`Pedagogical note:` this is especially useful for interpreting atomic size and shell-like radial behavior.
+**Pedagogical note.** This is especially useful for interpreting atomic size and shell-like radial behavior.
 
-`Primary reference direction:` hydrogenic orbital physics.
+**Reference direction.** Hydrogenic orbital physics.
 
 ### 6.13. Cosmic Origin Logic
 
-```text
-Big Bang → stellar fusion → supernova / s-process / r-process
-```
+$$
+\text{Big Bang} \rightarrow \text{stellar fusion} \rightarrow \text{supernova / s-process / r-process}
+$$
 
-`Meaning:` elements are not made in a single event; light and heavy elements emerge through different astrophysical pathways.
+**Meaning.** Elements are not made in a single event; light and heavy elements emerge through different astrophysical pathways.
 
-`Why it appears here:` the `Cosmos` tab makes the periodic table readable as cosmic history.
+**Why it appears here.** The `Cosmos` tab makes the periodic table readable as cosmic history.
 
-`Pedagogical note:` gold,
-uranium,
-and other heavy elements become especially compelling in this frame.
+**Pedagogical note.** Gold, uranium, and other heavy elements become especially compelling in this frame.
 
-`Primary references:` [B²FH, 1957](https://link.aps.org/doi/10.1103/RevModPhys.29.547), [GW170817 neutron-star-merger interpretation, 2017](https://www.nature.com/articles/nature24298)
+**Primary references.** [B²FH, 1957](https://link.aps.org/doi/10.1103/RevModPhys.29.547), [GW170817 neutron-star-merger interpretation, 2017](https://www.nature.com/articles/nature24298)
 
 ### 6.14. Density Relation
 
-```text
-ρ = m / V
-```
+$$
+\rho=\frac{m}{V}
+$$
 
-`Meaning:` mass per unit volume is one of the simplest macro-level signatures of material character.
+**Meaning.** Mass per unit volume is one of the simplest macro-level signatures of material character.
 
-`Why it appears here:` the `density` layer gives a fast first read on structural packing and material identity.
+**Why it appears here.** The `density` layer gives a fast first read on structural packing and material identity.
 
-`Pedagogical note:` density alone never explains everything; it must be read together with crystal structure,
-bonding,
-and atomic mass.
+**Pedagogical note.** Density alone never explains everything; it must be read together with crystal structure, bonding, and atomic mass.
 
-`Primary reference direction:` standard physical definition and materials-data usage.
+**Reference direction.** Standard physical definition and materials-data usage.
 
 ### 6.15. Ionization Energy Framing
 
-```text
-X(g) → X⁺(g) + e⁻
-ΔE = I₁
-```
+$$
+\begin{aligned}
+X(g) &\rightarrow X^+(g)+e^- \\
+\Delta E &= I_1
+\end{aligned}
+$$
 
-`Meaning:` the first ionization energy measures how strongly an atom holds onto an electron.
+**Meaning.** The first ionization energy measures how strongly an atom holds onto an electron.
 
-`Why it appears here:` it is one of the strongest quantitative surfaces in periodic trend reading.
+**Why it appears here.** It is one of the strongest quantitative surfaces in periodic trend reading.
 
-`Pedagogical note:` closed-shell stability,
-half-filled subshell effects,
-and shielding should all be considered together.
+**Pedagogical note.** Closed-shell stability, half-filled subshell effects, and shielding should all be considered together.
 
-`Primary reference direction:` IUPAC/NIST-style atomic-data framing.
+**Reference direction.** IUPAC/NIST-style atomic-data framing.
 
 ## 7. Mermaid Architecture and Information Flow
 
-These diagrams show that the application is not just a pile of screenshots.
+The three diagrams in the architecture preview above front-load the core system logic.
 
-It is a real information system with specific state,
-data,
-and interpretation flows.
+This section extends that preview with the full diagram set for state flow, computation, caching, learning, and reaction interpretation.
 
 ### 7.1. Flow from Sources to Experience
 
